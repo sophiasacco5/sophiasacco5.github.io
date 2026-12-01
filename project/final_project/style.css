@@ -191,3 +191,61 @@ footer p {
         text-align: center;
     }
 }
+
+/* This is where recipe2ing.html info starts*/
+.recipe-list-section ul {
+    margin-left: 25px;
+}
+
+.recipe-list-section li {
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.checklist-section {
+    background-color: white;
+    border: 2px solid #172554;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #f9a8d4;
+    margin-bottom: 35px;
+    padding: 30px;
+}
+
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.checklist label {
+    align-items: flex-start;
+    background-color: #fff8f5;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    line-height: 1.5;
+    padding: 12px;
+}
+
+.checklist label:hover {
+    background-color: #fce7f3;
+}
+
+.checklist input[type="checkbox"] {
+    accent-color: #be185d;
+    height: 18px;
+    margin-top: 2px;
+    min-width: 18px;
+    width: 18px;
+}
+
+.completed-step {
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+.completed-step input[type="checkbox"] {
+    opacity: 0.7;
+}
