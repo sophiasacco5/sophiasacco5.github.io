@@ -26,10 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
         ".checklist input[type='checkbox']"
     );
 
+    const pageName = window.location.pathname.split("/").pop();
+
     checklistItems.forEach(function (checkbox, index) {
-        const savedStatus = localStorage.getItem(
-            "mac-and-cheese-step-" + index
-        );
+        const storageKey = pageName + "-step-" + index;
+        const savedStatus = localStorage.getItem(storageKey);
 
         if (savedStatus === "true") {
             checkbox.checked = true;
@@ -37,10 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         checkbox.addEventListener("change", function () {
-            localStorage.setItem(
-                "mac-and-cheese-step-" + index,
-                checkbox.checked
-            );
+            localStorage.setItem(storageKey, checkbox.checked);
 
             checkbox.parentElement.classList.toggle(
                 "completed-step",
