@@ -34,16 +34,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (savedStatus === "true") {
             checkbox.checked = true;
-            checkbox.parentElement.classList.add("completed-step");
         }
 
         checkbox.addEventListener("change", function () {
             localStorage.setItem(storageKey, checkbox.checked);
 
-            checkbox.parentElement.classList.toggle(
-                "completed-step",
-                checkbox.checked
-            );
+            if (!checkbox.checked) {
+                checklistItems.forEach(function (laterCheckbox, laterIndex) {
+                    if (laterIndex > index) {
+                        laterCheckbox.checked = false;
+
+                        localStorage.setItem(
+                            pageName + "-step-" + laterIndex,
+                            false
+                        );
+                    }
+                });
+            }
+
+            updateChecklist();
         });
     });
+
+    function updateChecklist() {
+        let previousStepCompleted = true;
+
+        checklistItems.forEach(function (checkbox, index) {
+            const label = checkbox.parentElement;
+
+            checkbox.disabled = !previousStepCompleted;
+
+            if (checkbox.disabled && checkbox.checked) {
+                checkbox.checked = false;
+
+                localStorage.setItem(
+                    pageName + "-step-" + index,
+                    false
+                );
+            }
+
+            label.classList.toggle("completed-step", checkbox.checked);
+            label.classList.toggle("locked-step", checkbox.disabled);
+
+            previousStepCompleted = checkbox.checked;
+        });
+    }
+
+    updateChecklist();
 });
